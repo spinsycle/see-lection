@@ -1,0 +1,7 @@
+{
+  "discogs_username": "your-discogs-username",
+  "discogs_token": "your-discogs-personal-access-token",
+  "channel": "your-twitch-channel",
+  "bot_username": "your-bot-account-username",
+  "bot_oauth_token": "oauth:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}

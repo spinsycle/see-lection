@@ -1,0 +1,37 @@
+<!--
+  Dev-only harness for config.js alone. Not part of the shipped extension.
+-->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>See-lection config dev mock</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <script>
+    window.Twitch = {
+      ext: {
+        onAuthorized(cb) { cb({ channelId: "123", token: "fake" }); },
+        configuration: {
+          broadcaster: null, // simulate first-time setup: nothing saved yet
+          onChanged() {},
+          set(segment, version, content) {
+            console.log("configuration.set", segment, version, content);
+            window.Twitch.ext.configuration.broadcaster = { content };
+          },
+        },
+      },
+    };
+  </script>
+
+  <h2>See-lection</h2>
+  <label for="catalogUrl">Catalog JSON URL</label>
+  <input id="catalogUrl" type="text" />
+  <button id="saveBtn">Save</button>
+  <span id="status"></span>
+
+  <script src="../shared.js"></script>
+  <script src="config.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!--
+  Dev-only harness for overlay.js alone, matching how Twitch actually serves
+  this view (its own document, no other view's JS present).
+  Not part of the shipped extension.
+-->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>See-lection overlay dev mock</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <script>
+    const listeners = {};
+    window.Twitch = {
+      ext: {
+        onAuthorized(cb) { cb({ channelId: "123", token: "fake" }); },
+        listen(target, cb) {
+          listeners[target] = listeners[target] || [];
+          listeners[target].push(cb);
+        },
+      },
+    };
+    // Test hook: simulate a broadcast arriving, as panel.js's twitch.ext.send would trigger.
+    window.simulateRequest = (payload) => {
+      (listeners["broadcast"] || []).forEach((cb) => cb("broadcast", "application/json", JSON.stringify(payload)));
+    };
+  </script>
+
+  <ul id="queue" class="overlay-queue"></ul>
+
+  <script src="overlay.js"></script>
+</body>
+</html>
