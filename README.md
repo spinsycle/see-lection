@@ -35,6 +35,15 @@ No server to host, no database, no CSV upload step for viewers.
 2. Install and run the [Twitch Developer Rig](https://dev.twitch.tv/docs/extensions/rig/), log in with your Twitch account, and run this extension in **Local Test** mode on your own channel — no App Review needed for personal use.
 3. In the Config view, confirm (or override) the catalog URL. Defaults to this repo's `catalog.json` on `main`.
 
+## Using this for your own channel
+
+This repo is public and designed to be forked — nothing in it is personal except `tools/config.json`, which is gitignored and never committed. To run it for your own Discogs collection and Twitch channel:
+
+1. Fork this repo (or just clone it and point `origin` at your own new GitHub repo — `tools/see_lection_local.py --sync` just runs `git push` against whatever `origin` is, so it works either way).
+2. Follow **Setup** below with your own Discogs token and bot account. `--sync` will write and push `catalog.json` to *your* fork.
+3. Register your own copy of the extension in the [Twitch Developer Console](https://dev.twitch.tv/console/extensions) under your own account (Twitch Extensions are owned per-developer — you can't reuse someone else's registration, only the same frontend code) and run it in Local Test mode on your own channel.
+4. In the extension's Config view, set the catalog URL to your own fork's raw file: `https://raw.githubusercontent.com/<you>/<your-fork>/main/catalog.json`.
+
 ## Project layout
 
 ```
